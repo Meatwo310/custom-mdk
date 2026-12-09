@@ -140,6 +140,10 @@ jobs:
           test -n "$(find run/mods -maxdepth 1 -type f -name '*.jar' -print -quit)"
           ls -la run/mods
 
+      - name: Refresh apt package index
+        if: ${{ matrix.run_mc_runtime_test }}
+        run: sudo apt-get update
+
       - name: Run MC runtime test client
         if: ${{ matrix.run_mc_runtime_test }}
         timeout-minutes: 10
