@@ -146,16 +146,6 @@ subprojects {
     }
 
     repositories {
-        maven {
-            name = "Minecraft Libraries"
-            url = uri("https://libraries.minecraft.net")
-        }
-
-        maven {
-            name = "MinecraftForge"
-            url = uri("https://maven.minecraftforge.net/")
-        }
-
         mavenCentral()
 
 //        flatDir {
