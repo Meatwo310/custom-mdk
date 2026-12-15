@@ -37,9 +37,15 @@ val minecraft = extensions.getByType(MinecraftExtensionForProject::class.java)
 val fg = extensions.getByType(ForgeGradleExtension::class.java)
 
 repositories {
+    // ForgeGradle requires Mavenizer, then Forge, then Minecraft Libraries above root repositories.
+    val rootRepositories = toList()
+    rootRepositories.forEach(::remove)
+
     minecraft.mavenizer(this)
     maven(fg.forgeMaven)
     maven(fg.minecraftLibsMaven)
+
+    rootRepositories.forEach(::add)
 }
 
 dependencies {
